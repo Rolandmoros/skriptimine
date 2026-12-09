@@ -1,0 +1,40 @@
+#!/bin/bash
+#
+# Genereerib 5 erinevat pseudojuhuslikku arvu vahemikus 1-50.
+# Numbrid hoitakse ajutises failis, et kontrollida dubleerimist.
+# Kasutaja valib, kas tulemus kuvatakse terminalis või lisatakse
+# faili lotonumbrid.txt koos kuupäeva ja kellaajaga.
+#
+
+tmp=$(mktemp)              # ajutine fail genereeritud numbrite jaoks
+trap 'rm -f "$tmp"' EXIT   # kustutab ajutise faili skripti lõpus
+
+# genereerime numbreid, kuni ajutises failis on 5 erinevat
+while [ $(wc -l < "$tmp") -lt 5 ]; do
+    arv=$(( RANDOM % 50 + 1 ))          # arv vahemikus 1-50
+    # lisame ainult siis, kui seda arvu failis veel ei ole
+    if ! grep -qx "$arv" "$tmp"; then
+        echo "$arv" >> "$tmp"
+    fi
+done
+
+# numbrid ühele reale, kasvavas järjekorras
+numbrid=$(sort -n "$tmp" | tr '\n' ' ')
+
+echo "Valik:"
+echo "1 - Kuva terminalis"
+echo "2 - Salvesta faili"
+echo -n "Sisesta valik: "
+read valik
+
+if [ "$valik" = "1" ]; then
+    echo "Loto numbrid: $numbrid"
+elif [ "$valik" = "2" ]; then
+    aeg=$(date '+%d.%m.%Y %H:%M:%S')
+    echo "$aeg - $numbrid" >> lotonumbrid.txt    # >> ei kirjuta vanu tulemusi üle
+    echo "Salvestatud faili lotonumbrid.txt"
+else
+    echo "Vigane valik."
+    exit 1
+fi
+# skripti lõpp
