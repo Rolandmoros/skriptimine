@@ -1,0 +1,33 @@
+#!/bin/bash
+#
+# Leiab kõik õnnenumbrid vahemikus 1000-9999.
+# Õnnenumber on arv, mille numbrite summat korduvalt liites
+# jõutakse lõpuks arvuni 7 (nt 62431 -> 16 -> 7).
+#
+
+arv=1000
+
+while [ $arv -le 9999 ]; do
+    # algne arv jääb muutujasse arv, töötame koopiaga
+    summa=$arv
+
+    # kordame numbrite liitmist, kuni jääb ühekohaline arv
+    while [ $summa -gt 9 ]; do
+        uus=0
+        temp=$summa
+        # numbrite eraldamine arvutuslikult
+        while [ $temp -gt 0 ]; do
+            uus=$(( uus + temp % 10 ))   # viimane number
+            temp=$(( temp / 10 ))        # viimase numbri eemaldamine
+        done
+        summa=$uus
+    done
+
+    # kontroll: kas lõpptulemus on 7
+    if [ $summa -eq 7 ]; then
+        echo "$arv"
+    fi
+
+    arv=$(( arv + 1 ))
+done
+# skripti lõpp
