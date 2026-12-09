@@ -1,0 +1,9 @@
+#!/bin/bash
+#
+# Väljastab skripti enda lähtekoodi tagurpidi.
+# $0 viitab käivitatud skriptile; tac pöörab ridade järjekorra,
+# rev pöörab märgid igal real vastupidiseks.
+#
+tac "$0" | rev
+# skripti lõpp
+
